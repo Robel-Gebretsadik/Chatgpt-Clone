@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import styles from './Sidebar.module.css';
 
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'https://chatgpt-clone-backend-rvih.onrender.com/api';
 
 /** Group sessions by Today / Yesterday / Previous 7 days / Older */
 function groupSessions(sessions) {
