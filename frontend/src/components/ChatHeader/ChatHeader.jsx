@@ -1,0 +1,20 @@
+import { ChevronDown } from 'lucide-react';
+import styles from './ChatHeader.module.css';
+
+export default function ChatHeader({ user }) {
+  const initials = user?.name
+    ? user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
+    : 'U';
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.left}>
+        <span>ChatGPT</span>
+        <ChevronDown size={16} />
+      </div>
+      <div className={styles.right}>
+        <div className={styles.avatar} title={user?.name}>{initials}</div>
+      </div>
+    </header>
+  );
+}

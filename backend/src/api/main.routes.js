@@ -1,0 +1,12 @@
+import express from "express";
+import chatRouter from "./chat/chat.routes.js";
+import sessionsRouter from "./sessions/sessions.routes.js";
+import authRouter from "./auth/auth.routes.js";
+
+const mainRouter = express.Router();
+
+mainRouter.use('/auth', authRouter);
+mainRouter.use('/chat', chatRouter);
+mainRouter.use('/sessions', sessionsRouter);
+
+export default mainRouter;
