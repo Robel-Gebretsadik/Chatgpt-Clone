@@ -7,6 +7,13 @@
   gap: 24px;
 }
 
+@media (max-width: 768px) {
+  .messages {
+    padding: 12px 0;
+    gap: 16px;
+  }
+}
+
 .empty {
   display: flex;
   align-items: center;
@@ -15,6 +22,14 @@
   font-size: 24px;
   font-weight: 500;
   color: var(--text-primary);
+  padding: 0 16px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .empty {
+    font-size: 18px;
+  }
 }
 
 .loadingContainer {

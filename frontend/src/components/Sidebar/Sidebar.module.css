@@ -6,14 +6,51 @@
   flex-direction: column;
   padding: 10px 8px;
   border-right: 1px solid var(--border-color);
-  transition: width 0.2s ease, min-width 0.2s ease;
+  transition: width 0.2s ease, min-width 0.2s ease, transform 0.25s ease;
   overflow: hidden;
+  z-index: 100;
+  flex-shrink: 0;
 }
 
 .sidebar.collapsed {
   width: 56px;
   min-width: 56px;
   padding: 10px 8px;
+}
+
+/* Mobile: sidebar slides in as overlay */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    min-width: 280px;
+    transform: translateX(0);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+    width: 280px;
+    min-width: 280px;
+  }
+}
+
+/* Mobile backdrop */
+.mobileBackdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+  }
 }
 
 /* ── Header ── */
@@ -319,4 +356,75 @@
 .signInBtn:hover {
   background-color: var(--bg-hover);
   border-color: rgba(255,255,255,0.3);
+}
+
+/* ── Delete confirmation ── */
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.confirmBox {
+  background-color: #2f2f2f;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 320px;
+  width: 100%;
+}
+
+.confirmText {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.confirmCancel {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 16px;
+  transition: background-color 0.15s;
+}
+
+.confirmCancel:hover {
+  background-color: var(--bg-hover);
+}
+
+.confirmDelete {
+  background-color: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  transition: opacity 0.15s;
+}
+
+.confirmDelete:hover {
+  opacity: 0.85;
+}
+
+.deleteBtn:hover {
+  color: #ef4444 !important;
 }

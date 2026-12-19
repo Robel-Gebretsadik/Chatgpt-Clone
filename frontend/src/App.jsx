@@ -17,7 +17,10 @@ function App() {
   const [isLoading, setIsLoading]               = useState(false);
   const [sessions, setSessions]                 = useState([]);
   const [activeSessionId, setActiveSessionId]   = useState(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    typeof window !== 'undefined' && window.innerWidth <= 768
+  );
+  const [latestAssistantId, setLatestAssistantId] = useState(null);
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -61,24 +64,18 @@ function App() {
     }
   };
 
-  const handleNewChat = async () => {
-    try {
-      const res = await axios.post(`${API_BASE_URL}/sessions`);
-      if (res.data.success) {
-        const newSession = res.data.data;
-        setSessions(prev => [newSession, ...prev]);
-        setActiveSessionId(newSession.id);
-        setConversations([]);
-      }
-    } catch (err) {
-      console.error('Error creating session:', err);
-    }
+  const handleNewChat = () => {
+    setActiveSessionId(null);
+    setConversations([]);
+    if (window.innerWidth <= 768) setSidebarCollapsed(true);
   };
 
   const handleSelectSession = async id => {
     if (id === activeSessionId) return;
     setActiveSessionId(id);
     setConversations([]);
+    // Close sidebar on mobile after selecting a chat
+    if (window.innerWidth <= 768) setSidebarCollapsed(true);
     try {
       const res = await axios.get(`${API_BASE_URL}/sessions/${id}/messages`);
       if (res.data.success) setConversations(res.data.data);
@@ -143,6 +140,7 @@ function App() {
           const filtered = prev.filter(msg => msg.id !== tempUserMessage.id);
           return [...filtered, userConversation, assistantConversation];
         });
+        setLatestAssistantId(assistantConversation.id);
 
         // Refresh session list so new title / timestamp appears in sidebar
         loadSessions(false);
@@ -188,12 +186,13 @@ function App() {
       />
 
       <main className='chat'>
-        <ChatHeader user={user} onLogout={logout} />
+        <ChatHeader user={user} onLogout={logout} onOpenSidebar={() => setSidebarCollapsed(false)} />
 
         <MessageList
           conversations={conversations}
           isLoading={isLoading}
           messagesEndRef={messagesEndRef}
+          latestAssistantId={latestAssistantId}
         />
 
         <ChatInput

@@ -52,6 +52,7 @@ export default function Sidebar({
   const [search, setSearch] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const editRef = useRef(null);
 
   useEffect(() => {
@@ -87,16 +88,20 @@ export default function Sidebar({
 
   if (collapsed) {
     return (
-      <aside className={`${styles.sidebar} ${styles.collapsed}`}>
-        <div className={styles.collapsedActions}>
-          <button className={styles.iconBtn} onClick={onToggleCollapse} title='Expand sidebar'>
-            <PanelLeftOpen size={20} />
-          </button>
-          <button className={styles.iconBtn} onClick={onNewChat} title='New chat'>
-            <SquarePen size={20} />
-          </button>
-        </div>
-      </aside>
+      <>
+        {/* Mobile backdrop — tap to close */}
+        <div className={styles.mobileBackdrop} onClick={onToggleCollapse} />
+        <aside className={`${styles.sidebar} ${styles.collapsed}`}>
+          <div className={styles.collapsedActions}>
+            <button className={styles.iconBtn} onClick={onToggleCollapse} title='Expand sidebar'>
+              <PanelLeftOpen size={20} />
+            </button>
+            <button className={styles.iconBtn} onClick={onNewChat} title='New chat'>
+              <SquarePen size={20} />
+            </button>
+          </div>
+        </aside>
+      </>
     );
   }
 
@@ -170,11 +175,11 @@ export default function Sidebar({
                           <Pencil size={13} />
                         </button>
                         <button
-                          className={styles.iconBtn}
+                          className={`${styles.iconBtn} ${styles.deleteBtn}`}
                           title='Delete'
                           onClick={e => {
                             e.stopPropagation();
-                            onDeleteSession(session.id);
+                            setConfirmDeleteId(session.id);
                           }}
                         >
                           <Trash2 size={13} />
@@ -221,6 +226,29 @@ export default function Sidebar({
           </div>
         )}
       </div>
+
+      {/* Delete confirmation dialog */}
+      {confirmDeleteId && (
+        <div className={styles.confirmOverlay} onClick={() => setConfirmDeleteId(null)}>
+          <div className={styles.confirmBox} onClick={e => e.stopPropagation()}>
+            <p className={styles.confirmText}>Delete this chat? This cannot be undone.</p>
+            <div className={styles.confirmActions}>
+              <button className={styles.confirmCancel} onClick={() => setConfirmDeleteId(null)}>
+                Cancel
+              </button>
+              <button
+                className={styles.confirmDelete}
+                onClick={() => {
+                  onDeleteSession(confirmDeleteId);
+                  setConfirmDeleteId(null);
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 }

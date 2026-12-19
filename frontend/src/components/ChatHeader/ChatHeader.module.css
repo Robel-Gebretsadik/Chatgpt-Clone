@@ -32,3 +32,31 @@
   font-size: 10px;
   font-weight: 600;
 }
+
+/* Hamburger — hidden on desktop, visible on mobile */
+.menuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .menuBtn {
+    display: flex;
+  }
+
+  .header {
+    padding: 12px 16px;
+  }
+}
